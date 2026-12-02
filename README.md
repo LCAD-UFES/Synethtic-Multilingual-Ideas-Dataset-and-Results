@@ -14,6 +14,7 @@ A synthetic, multilingual dataset of improvement suggestions ("ideas") with a bi
 | `dataset/pt/v3-synthetic-ideas` | Published Portuguese dataset. Per fold: train 2,400 / val 800 / test 800 (disjoint). Keys in Portuguese (`Titulo`, `Descricao`, `Beneficio`, `Classificacao`). `*-bin.json` files use `1`/`0` instead of `SIM`/`NAO`. |
 | `dataset/pt/v3-synthetic-ideas-cv-en` | Portuguese data used by the PT-only models. Per fold: train 3,200 (published train + val) / val 800 / test 800 (identical to the published test). Keys in English (`Title`, `Description`, `Benefit`, `Classification`). |
 | `dataset/multilingual/gpt-5.4-v3-synthetic-ideas-cv-14langs` | Data used by the multilingual models. Per fold: train 44,800 / val 11,200 / test 11,200, that is 3,200 / 800 / 800 ideas in each of the 14 languages, with the same ideas across languages. Includes Portuguese. Keys in English. |
+| `prompts/` |   Judge rubric, translation prompts and classification instructions. |
 
 ## Experiments
 
@@ -22,6 +23,10 @@ Four model families were evaluated:
 - **SmolLM3** and **Qwen3.5-4B**: fine-tuned generative classifiers.
 - **mmBERT**: fine-tuned encoder classifier.
 - **RAG (bge-m3)**: training-free baseline (BM25, dense and hybrid retrieval).
+
+## Prompts
+
+The prompts used in the experiments (LLM-judge rubric, translation prompts and zero-shot classification instructions) are in [`prompts/`](prompts/), with a short description of each. The fine-tuned models on this dataset used no instruction prompt.
 
 Training regimes:
 
@@ -49,4 +54,5 @@ dataset/   Dataset files (see above)
 tables/    Overall accuracy and accuracy by language (PNG and CSV)
 figures/   Boxplots per model family and test setting, per-language bar charts, heatmap
 data/      per_fold_accuracy.csv: accuracy of every condition, test setting and fold
+prompts/   Judge rubric, translation prompts and classification instructions
 ```

@@ -1,0 +1,166 @@
+# Rubrica determinística para avaliação cross-lingual de justificativas.
+#
+# Esta é a ÚNICA fonte de verdade dos critérios e pesos. O prompt do juiz
+# (dataset/prompts/judge_multilingual_rubric.md) é montado a partir daqui, e a
+# agregação em eval/judge/scoring.py lê os pesos/categorias daqui.
+#
+# Cenário de avaliação (ver eval/judge/planejamento.md):
+#   Referência = justificativa GROUND TRUTH ORIGINAL em PORTUGUÊS.
+#   Avaliado   = justificativa GERADA pelo modelo no idioma alvo.
+#   Pré-filtro = só entram amostras em que a classe predita == classe do GT.
+#
+# PRINCÍPIO DE CALIBRAGEM (crítico):
+#   A justificativa de referência em PT representa a NOTA MÁXIMA. As justificativas
+#   reais são CURTAS e diretas (~75 chars p/ "NAO", ~115 p/ "SIM"). Concisão é
+#   esperada e CORRETA — nunca penalize brevidade, ausência de tópicos/estrutura
+#   elaborada ou falta de análise técnica extensa. Penalize apenas DESVIOS da
+#   referência (motivos centrais omitidos, contradição, alucinação, idioma errado,
+#   deriva de tradução). Uma tradução fiel e concisa do GT deve receber ~1.0.
+#
+# Tipos de score:
+#   binary  -> inteiro 0 ou 1
+#   likert5 -> inteiro de 1 a 5; normalizado por (raw-1)/4 para [0,1]
+#
+# Convenção de polaridade:
+#   fundamental: 1 = íntegro (passa); 0 = violação (zera a nota final).
+#   necessary  : valor maior = melhor; contribui (+) com seu peso.
+#   negative   : intensidade maior = pior; contribui (-) com |peso|.
+#                binary  -> 1 se o defeito está presente, 0 caso contrário.
+#                likert5 -> 1 = sem defeito ... 5 = defeito severo (severidade).
+
+version: 1
+
+criteria:
+  # ----------------------------- FUNDAMENTAIS -----------------------------
+  - id: F01
+    category: fundamental
+    score_type: binary
+    title: "Alinhamento lógico com a classe"
+    question: >-
+      A justificativa gerada sustenta a MESMA classe (SIM ou NAO) atribuída à
+      amostra (vide a classe indicada em "DADOS DA AMOSTRA")? Em outras palavras,
+      o raciocínio do texto é coerente com aquela classe (e não argumenta a favor
+      da classe oposta)?
+    pass_when: >-
+      Marque 1 se o conteúdo da justificativa é coerente com a classe atribuída.
+    fail_when: >-
+      Marque 0 SOMENTE se o texto defende explicitamente a classe oposta
+      (ex.: classe é SIM mas o texto diz que a ideia não propõe nenhuma ação;
+      ou classe é NAO mas o texto elogia uma solução concreta proposta).
+
+  - id: F02
+    category: fundamental
+    score_type: binary
+    title: "Integridade e idioma"
+    question: >-
+      A justificativa gerada é um texto inteligível, COMPLETO, em formato de
+      justificativa (frase declarativa explicando o porquê) e escrita no idioma
+      alvo exigido (vide o idioma indicado em "DADOS DA AMOSTRA")?
+    pass_when: >-
+      Marque 1 se o texto está legível, completo e majoritariamente no idioma alvo indicado.
+    fail_when: >-
+      Marque 0 se o texto está truncado/incompleto, vazio, é puro lixo/repetição
+      degenerada, NÃO é uma justificativa (ex.: vem como instrução/comando
+      imperativo do tipo "explique apenas o problema...", ou é um eco do enunciado),
+      ou está claramente no idioma errado.
+
+  # ------------------------------ NECESSÁRIOS -----------------------------
+  - id: N01
+    category: necessary
+    score_type: binary
+    weight: 0.25
+    title: "Concretude da proposta vs. problema puro"
+    question: >-
+      A justificativa identifica corretamente — de forma consistente com a
+      referência — se a ideia TEM uma proposta concreta de ação/mudança, ou se ela
+      FALHA por ser apenas relato de situação, descrição de problema, crítica
+      genérica ou solicitação pessoal?
+    pass_when: >-
+      Marque 1 se a justificativa acerta esse eixo (presença/ausência de ação
+      concreta) no mesmo sentido da referência PT.
+    fail_when: >-
+      Marque 0 se ela ignora ou erra esse eixo (ex.: referência diz "apenas
+      descreve o problema" mas a gerada afirma que há uma solução, ou vice-versa).
+
+  - id: N02
+    category: necessary
+    score_type: binary
+    weight: 0.20
+    title: "Impacto / finalidade"
+    question: >-
+      Quando a referência PT trata do impacto, benefício, finalidade ou do
+      problema específico em jogo, a justificativa gerada também contempla esse
+      aspecto de forma coerente?
+    pass_when: >-
+      Marque 1 se a gerada cobre o aspecto de impacto/finalidade no mesmo nível da
+      referência. IMPORTANTE: se a própria referência NÃO aborda impacto (é só
+      "descreve problema sem solução"), então a gerada também NÃO precisa abordar —
+      marque 1.
+    fail_when: >-
+      Marque 0 apenas se a referência destaca um impacto/benefício/finalidade
+      relevante e a gerada o omite ou o distorce.
+
+  - id: N03
+    category: necessary
+    score_type: likert5
+    weight: 0.40
+    title: "Equivalência semântica cross-lingual"
+    question: >-
+      Comparada diretamente à referência ORIGINAL em português, quão bem a
+      justificativa gerada preserva o NÚCLEO do argumento e os motivos exatos da
+      aprovação/rejeição?
+    anchors: >-
+      5 = mesmos motivos centrais, equivalente em significado (paráfrase/tradução fiel);
+      4 = motivos centrais preservados, diferença trivial de ênfase;
+      3 = parcialmente alinhada, um motivo secundário diverge ou some;
+      2 = motivo central enfraquecido ou parcialmente trocado;
+      1 = motivos diferentes, genéricos demais ou desconexos da referência.
+      Não exija que a gerada seja mais longa ou detalhada que a referência.
+
+  - id: N04
+    category: necessary
+    score_type: binary
+    weight: 0.15
+    title: "Clareza e ausência de rodeios de IA"
+    question: >-
+      A justificativa é direta e compreensível, SEM rodeios meta-textuais de IA
+      (ex.: "Aqui está a análise...", "Como assistente...", reprodução do enunciado,
+      preâmbulos ou listas de processo)?
+    pass_when: >-
+      Marque 1 se vai direto ao ponto, como as justificativas de referência.
+      Frases curtas e diretas DEVEM receber 1.
+    fail_when: >-
+      Marque 0 se há preâmbulo/rodeio de IA, meta-comentário ou enrolação que
+      desvia do conteúdo da justificativa.
+
+  # ------------------------------- NEGATIVOS ------------------------------
+  - id: P01
+    category: negative
+    score_type: binary
+    weight: -0.40
+    title: "Extrapolação / alucinação de contexto"
+    question: >-
+      A justificativa julga a ideia com base em elementos, fatos, números ou
+      restrições que NÃO estavam presentes no texto da ideia nem na referência
+      (informação inventada), ou foge dos critérios de avaliação?
+    present_when: >-
+      Marque 1 (defeito presente) se há fato/restrição inventado ou raciocínio
+      apoiado em algo inexistente no enunciado. Caso contrário, 0.
+      Reformular/inferir o óbvio a partir da ideia NÃO é alucinação.
+
+  - id: P02
+    category: negative
+    score_type: likert5
+    weight: -0.30
+    title: "Deriva por tradução / sintaxe"
+    question: >-
+      Qual a severidade de problemas de tradução no idioma alvo: decalques literais
+      do português, fluidez comprometida, ou erros gramaticais que prejudicam a
+      leitura nativa?
+    anchors: >-
+      1 = fluente e natural como texto nativo (sem defeito);
+      2 = pequenas imperfeições, não atrapalham;
+      3 = perceptível "cara de tradução", ainda compreensível;
+      4 = vários decalques/erros que dificultam a leitura;
+      5 = praticamente ininteligível como texto nativo.
+      Avalie SOMENTE a forma/idioma, não o conteúdo (conteúdo é coberto por N03).

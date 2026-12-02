@@ -1,0 +1,22 @@
+family,condition,PT test,14-lang test,JSON errors,PT test std,14-lang test std
+SmolLM3,PT-only 2 ep,0.8830,0.8599,0.0000,0.0118,0.0138
+SmolLM3,PT-only 5 ep,0.8740,0.8490,0.0000,0.0147,0.0174
+SmolLM3,PT-only 10 ep,0.8717,0.8494,0.0000,0.0088,0.0141
+SmolLM3,PT-only 2 ep + KD,0.8790,0.8627,0.0000,0.0092,0.0074
+SmolLM3,Multilingual full,0.8692,0.8632,0.0007,0.0089,0.0076
+SmolLM3,Circular permutation,0.8828,0.8739,0.0000,0.0078,0.0077
+SmolLM3,Circular split,0.8793,0.8712,0.0000,0.0140,0.0160
+Qwen3.5-4B,PT-only 2 ep,0.8945,0.8854,0.0000,0.0114,0.0105
+Qwen3.5-4B,Multilingual full,0.8690,0.8661,0.0000,0.0107,0.0101
+Qwen3.5-4B,Circular permutation,0.8860,0.8864,0.0000,0.0075,0.0059
+Qwen3.5-4B,Circular split,0.8922,0.8867,0.0000,0.0046,0.0077
+mmBERT,PT-only 2 ep,0.8780,0.8114,0.0000,0.0144,0.0351
+mmBERT,PT-only 14 ep,0.8688,0.8569,0.0000,0.0123,0.0121
+mmBERT,Multilingual full,0.8665,0.8646,0.0000,0.0132,0.0116
+mmBERT,Circular permutation,0.8838,0.8765,0.0000,0.0132,0.0141
+mmBERT,Circular split,0.8730,0.8652,0.0000,0.0106,0.0104
+mmBERT,Circular split 7 ep,0.8672,0.8613,0.0000,0.0192,0.0139
+RAG (bge-m3),BM25 k=1,0.7230,0.5478,0.0000,0.0157,0.0043
+RAG (bge-m3),Dense k=1,0.7127,0.7184,0.0000,0.0161,0.0050
+RAG (bge-m3),Hybrid k=1,0.7230,0.6959,0.0000,0.0181,0.0048
+RAG (bge-m3),Dense k=5,0.7442,0.7483,0.0000,0.0133,0.0087

@@ -1,0 +1,211 @@
+family,condition,test,fold,accuracy
+SmolLM3,PT-only 2 ep,PT,0,0.89250
+SmolLM3,PT-only 2 ep,14-lang,0,0.87589
+SmolLM3,PT-only 2 ep,PT,1,0.86625
+SmolLM3,PT-only 2 ep,14-lang,1,0.84973
+SmolLM3,PT-only 2 ep,PT,2,0.88875
+SmolLM3,PT-only 2 ep,14-lang,2,0.84714
+SmolLM3,PT-only 2 ep,PT,3,0.89250
+SmolLM3,PT-only 2 ep,14-lang,3,0.87393
+SmolLM3,PT-only 2 ep,PT,4,0.87500
+SmolLM3,PT-only 2 ep,14-lang,4,0.85304
+SmolLM3,PT-only 5 ep,PT,0,0.89500
+SmolLM3,PT-only 5 ep,14-lang,0,0.86446
+SmolLM3,PT-only 5 ep,PT,1,0.86875
+SmolLM3,PT-only 5 ep,14-lang,1,0.85188
+SmolLM3,PT-only 5 ep,PT,2,0.86875
+SmolLM3,PT-only 5 ep,14-lang,2,0.84509
+SmolLM3,PT-only 5 ep,PT,3,0.88125
+SmolLM3,PT-only 5 ep,14-lang,3,0.86241
+SmolLM3,PT-only 5 ep,PT,4,0.85625
+SmolLM3,PT-only 5 ep,14-lang,4,0.82116
+SmolLM3,PT-only 10 ep,PT,0,0.88250
+SmolLM3,PT-only 10 ep,14-lang,0,0.85545
+SmolLM3,PT-only 10 ep,PT,1,0.87625
+SmolLM3,PT-only 10 ep,14-lang,1,0.86043
+SmolLM3,PT-only 10 ep,PT,2,0.85875
+SmolLM3,PT-only 10 ep,14-lang,2,0.83196
+SmolLM3,PT-only 10 ep,PT,3,0.87125
+SmolLM3,PT-only 10 ep,14-lang,3,0.86241
+SmolLM3,PT-only 10 ep,PT,4,0.87000
+SmolLM3,PT-only 10 ep,14-lang,4,0.83679
+SmolLM3,PT-only 2 ep + KD,PT,0,0.88000
+SmolLM3,PT-only 2 ep + KD,14-lang,0,0.86429
+SmolLM3,PT-only 2 ep + KD,PT,1,0.86500
+SmolLM3,PT-only 2 ep + KD,14-lang,1,0.85893
+SmolLM3,PT-only 2 ep + KD,PT,2,0.88500
+SmolLM3,PT-only 2 ep + KD,14-lang,2,0.86214
+SmolLM3,PT-only 2 ep + KD,PT,3,0.88875
+SmolLM3,PT-only 2 ep + KD,14-lang,3,0.87402
+SmolLM3,PT-only 2 ep + KD,PT,4,0.87625
+SmolLM3,PT-only 2 ep + KD,14-lang,4,0.85411
+SmolLM3,Multilingual full,PT,0,0.86625
+SmolLM3,Multilingual full,14-lang,0,0.86482
+SmolLM3,Multilingual full,PT,1,0.86625
+SmolLM3,Multilingual full,14-lang,1,0.85893
+SmolLM3,Multilingual full,PT,2,0.86500
+SmolLM3,Multilingual full,14-lang,2,0.86196
+SmolLM3,Multilingual full,PT,3,0.88500
+SmolLM3,Multilingual full,14-lang,3,0.87527
+SmolLM3,Multilingual full,PT,4,0.86375
+SmolLM3,Multilingual full,14-lang,4,0.85509
+SmolLM3,Circular permutation,PT,0,0.88000
+SmolLM3,Circular permutation,14-lang,0,0.87125
+SmolLM3,Circular permutation,PT,1,0.88000
+SmolLM3,Circular permutation,14-lang,1,0.87598
+SmolLM3,Circular permutation,PT,2,0.87625
+SmolLM3,Circular permutation,14-lang,2,0.86741
+SmolLM3,Circular permutation,PT,3,0.89625
+SmolLM3,Circular permutation,14-lang,3,0.88634
+SmolLM3,Circular permutation,PT,4,0.88125
+SmolLM3,Circular permutation,14-lang,4,0.86830
+SmolLM3,Circular split,PT,0,0.89125
+SmolLM3,Circular split,14-lang,0,0.88714
+SmolLM3,Circular split,PT,1,0.87125
+SmolLM3,Circular split,14-lang,1,0.86473
+SmolLM3,Circular split,PT,2,0.88000
+SmolLM3,Circular split,14-lang,2,0.86625
+SmolLM3,Circular split,PT,3,0.89375
+SmolLM3,Circular split,14-lang,3,0.88750
+SmolLM3,Circular split,PT,4,0.86000
+SmolLM3,Circular split,14-lang,4,0.85036
+Qwen3.5-4B,PT-only 2 ep,PT,0,0.90500
+Qwen3.5-4B,PT-only 2 ep,14-lang,0,0.89670
+Qwen3.5-4B,PT-only 2 ep,PT,1,0.88375
+Qwen3.5-4B,PT-only 2 ep,14-lang,1,0.87545
+Qwen3.5-4B,PT-only 2 ep,PT,2,0.90500
+Qwen3.5-4B,PT-only 2 ep,14-lang,2,0.89321
+Qwen3.5-4B,PT-only 2 ep,PT,3,0.89750
+Qwen3.5-4B,PT-only 2 ep,14-lang,3,0.88813
+Qwen3.5-4B,PT-only 2 ep,PT,4,0.88125
+Qwen3.5-4B,PT-only 2 ep,14-lang,4,0.87348
+Qwen3.5-4B,Multilingual full,PT,0,0.87875
+Qwen3.5-4B,Multilingual full,14-lang,0,0.87571
+Qwen3.5-4B,Multilingual full,PT,1,0.86250
+Qwen3.5-4B,Multilingual full,14-lang,1,0.85911
+Qwen3.5-4B,Multilingual full,PT,2,0.88250
+Qwen3.5-4B,Multilingual full,14-lang,2,0.87857
+Qwen3.5-4B,Multilingual full,PT,3,0.86000
+Qwen3.5-4B,Multilingual full,14-lang,3,0.85964
+Qwen3.5-4B,Multilingual full,PT,4,0.86125
+Qwen3.5-4B,Multilingual full,14-lang,4,0.85759
+Qwen3.5-4B,Circular permutation,PT,0,0.89625
+Qwen3.5-4B,Circular permutation,14-lang,0,0.89687
+Qwen3.5-4B,Circular permutation,PT,1,0.88875
+Qwen3.5-4B,Circular permutation,14-lang,1,0.88464
+Qwen3.5-4B,Circular permutation,PT,2,0.88000
+Qwen3.5-4B,Circular permutation,14-lang,2,0.88438
+Qwen3.5-4B,Circular permutation,PT,3,0.87750
+Qwen3.5-4B,Circular permutation,14-lang,3,0.88304
+Qwen3.5-4B,Circular permutation,PT,4,0.88750
+Qwen3.5-4B,Circular permutation,14-lang,4,0.88286
+Qwen3.5-4B,Circular split,PT,0,0.89375
+Qwen3.5-4B,Circular split,14-lang,0,0.89205
+Qwen3.5-4B,Circular split,PT,1,0.88625
+Qwen3.5-4B,Circular split,14-lang,1,0.88187
+Qwen3.5-4B,Circular split,PT,2,0.89875
+Qwen3.5-4B,Circular split,14-lang,2,0.89357
+Qwen3.5-4B,Circular split,PT,3,0.89250
+Qwen3.5-4B,Circular split,14-lang,3,0.89062
+Qwen3.5-4B,Circular split,PT,4,0.89000
+Qwen3.5-4B,Circular split,14-lang,4,0.87554
+mmBERT,PT-only 2 ep,PT,0,0.89625
+mmBERT,PT-only 2 ep,14-lang,0,0.76839
+mmBERT,PT-only 2 ep,PT,1,0.86875
+mmBERT,PT-only 2 ep,14-lang,1,0.83714
+mmBERT,PT-only 2 ep,PT,2,0.87750
+mmBERT,PT-only 2 ep,14-lang,2,0.77786
+mmBERT,PT-only 2 ep,PT,3,0.88750
+mmBERT,PT-only 2 ep,14-lang,3,0.83411
+mmBERT,PT-only 2 ep,PT,4,0.86000
+mmBERT,PT-only 2 ep,14-lang,4,0.83946
+mmBERT,PT-only 14 ep,PT,0,0.87625
+mmBERT,PT-only 14 ep,14-lang,0,0.86750
+mmBERT,PT-only 14 ep,PT,1,0.86750
+mmBERT,PT-only 14 ep,14-lang,1,0.84929
+mmBERT,PT-only 14 ep,PT,2,0.86125
+mmBERT,PT-only 14 ep,14-lang,2,0.85545
+mmBERT,PT-only 14 ep,PT,3,0.88500
+mmBERT,PT-only 14 ep,14-lang,3,0.87045
+mmBERT,PT-only 14 ep,PT,4,0.85375
+mmBERT,PT-only 14 ep,14-lang,4,0.84161
+mmBERT,Multilingual full,PT,0,0.87250
+mmBERT,Multilingual full,14-lang,0,0.86634
+mmBERT,Multilingual full,PT,1,0.85625
+mmBERT,Multilingual full,14-lang,1,0.85616
+mmBERT,Multilingual full,PT,2,0.87750
+mmBERT,Multilingual full,14-lang,2,0.87554
+mmBERT,Multilingual full,PT,3,0.87750
+mmBERT,Multilingual full,14-lang,3,0.87545
+mmBERT,Multilingual full,PT,4,0.84875
+mmBERT,Multilingual full,14-lang,4,0.84946
+mmBERT,Circular permutation,PT,0,0.89875
+mmBERT,Circular permutation,14-lang,0,0.88795
+mmBERT,Circular permutation,PT,1,0.87125
+mmBERT,Circular permutation,14-lang,1,0.86589
+mmBERT,Circular permutation,PT,2,0.88125
+mmBERT,Circular permutation,14-lang,2,0.87839
+mmBERT,Circular permutation,PT,3,0.89625
+mmBERT,Circular permutation,14-lang,3,0.89161
+mmBERT,Circular permutation,PT,4,0.87125
+mmBERT,Circular permutation,14-lang,4,0.85875
+mmBERT,Circular split,PT,0,0.88375
+mmBERT,Circular split,14-lang,0,0.87384
+mmBERT,Circular split,PT,1,0.86375
+mmBERT,Circular split,14-lang,1,0.86045
+mmBERT,Circular split,PT,2,0.87625
+mmBERT,Circular split,14-lang,2,0.87000
+mmBERT,Circular split,PT,3,0.88125
+mmBERT,Circular split,14-lang,3,0.87250
+mmBERT,Circular split,PT,4,0.86000
+mmBERT,Circular split,14-lang,4,0.84920
+mmBERT,Circular split 7 ep,PT,0,0.86875
+mmBERT,Circular split 7 ep,14-lang,0,0.87045
+mmBERT,Circular split 7 ep,PT,1,0.86500
+mmBERT,Circular split 7 ep,14-lang,1,0.85955
+mmBERT,Circular split 7 ep,PT,2,0.87500
+mmBERT,Circular split 7 ep,14-lang,2,0.86991
+mmBERT,Circular split 7 ep,PT,3,0.89000
+mmBERT,Circular split 7 ep,14-lang,3,0.86866
+mmBERT,Circular split 7 ep,PT,4,0.83750
+mmBERT,Circular split 7 ep,14-lang,4,0.83768
+RAG (bge-m3),BM25 k=1,PT,0,0.70625
+RAG (bge-m3),BM25 k=1,14-lang,0,0.55250
+RAG (bge-m3),BM25 k=1,PT,1,0.73125
+RAG (bge-m3),BM25 k=1,14-lang,1,0.54429
+RAG (bge-m3),BM25 k=1,PT,2,0.72750
+RAG (bge-m3),BM25 k=1,14-lang,2,0.55259
+RAG (bge-m3),BM25 k=1,PT,3,0.70750
+RAG (bge-m3),BM25 k=1,14-lang,3,0.54571
+RAG (bge-m3),BM25 k=1,PT,4,0.74250
+RAG (bge-m3),BM25 k=1,14-lang,4,0.54411
+RAG (bge-m3),Dense k=1,PT,0,0.71000
+RAG (bge-m3),Dense k=1,14-lang,0,0.72205
+RAG (bge-m3),Dense k=1,PT,1,0.73000
+RAG (bge-m3),Dense k=1,14-lang,1,0.72179
+RAG (bge-m3),Dense k=1,PT,2,0.69500
+RAG (bge-m3),Dense k=1,14-lang,2,0.70991
+RAG (bge-m3),Dense k=1,PT,3,0.72875
+RAG (bge-m3),Dense k=1,14-lang,3,0.71982
+RAG (bge-m3),Dense k=1,PT,4,0.70000
+RAG (bge-m3),Dense k=1,14-lang,4,0.71839
+RAG (bge-m3),Hybrid k=1,PT,0,0.71625
+RAG (bge-m3),Hybrid k=1,14-lang,0,0.70125
+RAG (bge-m3),Hybrid k=1,PT,1,0.75000
+RAG (bge-m3),Hybrid k=1,14-lang,1,0.69348
+RAG (bge-m3),Hybrid k=1,PT,2,0.70625
+RAG (bge-m3),Hybrid k=1,14-lang,2,0.68902
+RAG (bge-m3),Hybrid k=1,PT,3,0.73250
+RAG (bge-m3),Hybrid k=1,14-lang,3,0.69821
+RAG (bge-m3),Hybrid k=1,PT,4,0.71000
+RAG (bge-m3),Hybrid k=1,14-lang,4,0.69768
+RAG (bge-m3),Dense k=5,PT,0,0.73250
+RAG (bge-m3),Dense k=5,14-lang,0,0.74884
+RAG (bge-m3),Dense k=5,PT,1,0.74625
+RAG (bge-m3),Dense k=5,14-lang,1,0.74125
+RAG (bge-m3),Dense k=5,PT,2,0.73250
+RAG (bge-m3),Dense k=5,14-lang,2,0.75054
+RAG (bge-m3),Dense k=5,PT,3,0.76500
+RAG (bge-m3),Dense k=5,14-lang,3,0.76125
+RAG (bge-m3),Dense k=5,PT,4,0.74500
+RAG (bge-m3),Dense k=5,14-lang,4,0.73946
